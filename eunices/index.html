@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños Mi Niña Hermosa ❤️🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffccd5, #ffe6f2, #fff0f5);
+      font-family: 'Caveat', cursive;
+      color: #4a148c;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4vw 5vw;
+      position: relative;
+    }
+    
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      color: #d81b60;
+      text-shadow: 0.3rem 0.3rem 1rem rgba(216,27,96,0.5);
+      margin: 3vh 0 1vh;
+      animation: float 7s ease-in-out infinite;
+      text-align: center;
+    }
+    
+    .subtitle {
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      color: #ad1457;
+      margin-bottom: 4vh;
+      text-align: center;
+    }
+    
+    .letter-wrapper {
+      position: relative;
+      width: 90%;
+      max-width: 700px;
+      max-height: 85vh;
+      perspective: 1400px;
+      margin: 3vh 0;
+    }
+    
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 420px;
+      background: linear-gradient(#ffc1e3, #ff80ab);
+      border-radius: 3vw 3vw 15vw 15vw;
+      box-shadow: 0 1.5rem 5rem rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: all 0.9s ease;
+    }
+    
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: clamp(80px, 18vw, 120px) solid transparent;
+      border-right: clamp(80px, 18vw, 120px) solid transparent;
+      border-bottom: clamp(100px, 22vw, 140px) solid #f06292;
+      z-index: 2;
+      transition: all 1.3s ease;
+    }
+    
+    .letter {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 68%;
+      max-height: 320px;
+      background: #fffde7;
+      border-radius: 2.5vw;
+      box-shadow: 0 0.8rem 3rem rgba(0,0,0,0.2);
+      padding: clamp(2.2rem, 6vw, 3.5rem) clamp(2rem, 5vw, 3rem);
+      opacity: 0;
+      transform: translateX(-50%) translateY(30%) rotateX(-80deg);
+      transition: all 1.5s ease;
+      font-size: clamp(1.5rem, 5.5vw, 2.2rem);
+      line-height: 1.65;
+      color: #311b92;
+      overflow-y: auto;
+    }
+    
+    .envelope.open::before {
+      transform: translateX(-50%) translateY(-140%) rotateX(180deg);
+    }
+    
+    .envelope.open .letter {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-10%) rotateX(0deg);
+    }
+    
+    .photo-gallery, .special-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5vw; /* más espacio entre fotos */
+      margin: 5vh 0;
+      width: 100%;
+      max-width: 95vw;
+    }
+    
+    .photo-gallery img {
+      width: 45%;
+      max-width: 300px;
+      border-radius: 4vw;
+      box-shadow: 0 1rem 2.5rem rgba(233,30,99,0.4);
+      transition: transform 0.4s;
+      object-fit: cover;
+    }
+    
+    .special-gallery img {
+      width: 80%;               /* ← más grande en desktop */
+      max-width: 450px;         /* ← tamaño máximo aumentado */
+      border: 6px solid #fff;   /* borde más delgado */
+      border-bottom: 30px solid #fff;
+      box-shadow: 0 1.5rem 3rem rgba(0,0,0,0.25);
+      border-radius: 12px;
+    }
+    
+    .photo-gallery img:hover, .special-gallery img:hover {
+      transform: scale(1.05);
+    }
+    
+    .heart {
+      position: absolute;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: #ff4081;
+      animation: floatHeart 9s infinite ease-in-out;
+      pointer-events: none;
+    }
+    
+    .dedicatoria {
+      margin-top: 8vh;
+      margin-bottom: 4vh;
+      font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+      color: #c2185b;
+      text-align: center;
+      line-height: 1.5;
+      font-weight: bold;
+      text-shadow: 0 0.2rem 0.6rem rgba(194,24,91,0.3);
+    }
+    
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-3vh); }
+    }
+    
+    @keyframes floatHeart {
+      0%   { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0.8; }
+      100% { transform: translateY(-30vh) scale(1.3) rotate(720deg); opacity: 0; }
+    }
+    
+    @media (max-width: 600px) {
+      .container { padding: 6vw 4vw; }
+      .photo-gallery, .special-gallery {
+        flex-direction: column;
+        align-items: center;
+        gap: 6vh;
+      }
+      .photo-gallery img {
+        width: 90%;
+        max-width: none;
+      }
+      .special-gallery img {
+        width: 95%;             /* ← casi full en móvil */
+        max-width: none;
+        border-bottom: 35px solid #fff;
+      }
+      .letter {
+        font-size: clamp(1.4rem, 5.8vw, 2rem);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Feliz Cumpleaños</h1>
+  <p class="subtitle">Mi Niña Hermosa ❤️🥺 Mi Amor Eterno</p>
+  
+  <div class="photo-gallery">
+    <!-- Fotos superiores si tienes -->
+  </div>
+  
+  <div class="letter-wrapper">
+    <div class="envelope" id="envelope">
+      <div class="letter" id="letter">
+        <p style="font-size: clamp(2rem, 7vw, 2.8rem); text-align: center; color: #c2185b; margin-bottom: 4vh;">
+          Buenos Días Mi Amor ❤️🥺
+        </p>
+        
+        <p>FELIZ CUMPLEAÑOS MI AMOR ❤️🥺</p><br>
+        
+        <p>Hoy es un día especial mi amor, hoy cumples un añito más mi amor porque eres la niña más hermosa del mundo entero mi amor. Eres una niña fuerte, especial, inteligente, eres la niña más genial. Eres una niña que no solo es buena, eres espectacular. No tengo palabras para describir lo maravillosa que eres mi amor ❤️</p><br>
+        
+        <p>Hoy no es un día cualquiera, es el día más grandioso del mundo porque cumple un año más de vida la persona que llena de alegría mi vida, la persona que amo, que es mi novia, mi pareja, mi amiga, mi mejor amiga.</p><br>
+        
+        <p>Eres una persona que no se rinde. Sé que lograrás todo lo que te propongas mi amor porque eres fuerte, eres increíble mi amor. Eres la persona de la cual estoy orgulloso de ti mi amor, de todo lo que has logrado y que seguirás logrando mi amor. Todas tus metas, sueños que tienes, sé que lo seguirás haciendo bien mi amor. Sigue así y verás que saldrás adelante y yo te apoyaré para que seas mejor cada día mi amor.</p><br>
+        
+        <p>Te amo mi niña hermosa. Feliz cumpleaños mi amor. Gracias por estar a mi lado mi amor, gracias por estar conmigo en todo momento, por apoyarme, ayudarme a que sigamos siendo la mejor pareja mi amor. Muchas gracias, te amo mi amor 🥺❤️</p><br>
+        
+        <p style="text-align: right; font-size: clamp(1.9rem, 6vw, 2.6rem); color: #d81b60; margin-top: 5vh;">
+          Con todo mi amor,<br>
+          Tu Ismael Adonis ❤️🥺
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <p style="margin-top: 6vh; font-size: clamp(1.2rem, 4vw, 1.6rem); opacity: 0.9; text-align: center;">
+    Toca la carta para abrirla y leer mi mensaje... 💌🎂❤️
+  </p>
+
+  <p class="dedicatoria">
+    Dedicatoria de personas que estamos orgullosos de ti<br>
+    por ser la mejor y nunca rendirte ❤️✨🥺
+  </p>
+
+  <!-- Galería grande con las 3 fotos -->
+  <div class="special-gallery">
+    <img src="Imagenes/1.png" alt="Mensaje chambambedora">
+    <img src="Imagenes/2.png" alt="Mensajes Inuyasha orgullo">
+    <img src="Imagenes/3.png" alt="Felicidades Nazareth">
+  </div>
+</div>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🥺";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 4 + 6) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 10000);
+  }
+  
+  setInterval(createHeart, 700);
+  
+  document.getElementById("envelope").addEventListener("click", function() {
+    this.classList.toggle("open");
+  });
+</script>
+
+</body>
+</html>
